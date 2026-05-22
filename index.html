@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALC — Premium Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <main class="stage">
+
+    <!-- Calculator card -->
+    <div class="calculator" id="calculator" role="application" aria-label="Premium Calculator">
+
+      <!-- Top bar -->
+      <header class="calc-header">
+        <span class="calc-brand">CALC</span>
+        <div class="header-actions">
+          <button class="icon-btn" id="historyToggle" title="History" aria-label="Toggle history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 8v4l2.5 2.5" stroke-linecap="round"/>
+              <path d="M3.05 11a9 9 0 1 1 .5 4" stroke-linecap="round"/>
+              <polyline points="3 7 3.05 11 7 11" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="sciToggle" title="Scientific Mode" aria-label="Toggle scientific mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" stroke-linecap="round"/>
+              <text x="8" y="14" font-size="7" fill="currentColor" stroke="none" font-family="monospace">f(x)</text>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeToggle" title="Switch Theme" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/>
+              <line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke-linecap="round"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke-linecap="round"/>
+              <line x1="2" y1="12" x2="4" y2="12" stroke-linecap="round"/>
+              <line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke-linecap="round"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Display -->
+      <div class="display-wrap">
+        <div class="display" id="display">
+          <div class="display-inner">
+            <div class="expression-line" id="expressionLine" aria-live="polite"></div>
+            <div class="result-line" id="resultLine" aria-live="assertive">0</div>
+          </div>
+          <div class="display-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Scientific panel (hidden by default) -->
+      <div class="sci-panel" id="sciPanel" aria-hidden="true">
+        <button class="btn btn-sci" data-action="sin">sin</button>
+        <button class="btn btn-sci" data-action="cos">cos</button>
+        <button class="btn btn-sci" data-action="tan">tan</button>
+        <button class="btn btn-sci" data-action="log">log</button>
+        <button class="btn btn-sci" data-action="ln">ln</button>
+        <button class="btn btn-sci" data-action="sqrt">√</button>
+        <button class="btn btn-sci" data-action="square">x²</button>
+        <button class="btn btn-sci" data-action="pi">π</button>
+        <button class="btn btn-sci" data-action="e">e</button>
+        <button class="btn btn-sci" data-action="inv">1/x</button>
+      </div>
+
+      <!-- Main button grid -->
+      <div class="btn-grid">
+        <!-- Row 1 -->
+        <button class="btn btn-util" data-action="clear">AC</button>
+        <button class="btn btn-util" data-action="sign">+/−</button>
+        <button class="btn btn-util" data-action="percent">%</button>
+        <button class="btn btn-op" data-action="÷">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-num" data-action="7">7</button>
+        <button class="btn btn-num" data-action="8">8</button>
+        <button class="btn btn-num" data-action="9">9</button>
+        <button class="btn btn-op" data-action="×">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-num" data-action="4">4</button>
+        <button class="btn btn-num" data-action="5">5</button>
+        <button class="btn btn-num" data-action="6">6</button>
+        <button class="btn btn-op" data-action="−">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-num" data-action="1">1</button>
+        <button class="btn btn-num" data-action="2">2</button>
+        <button class="btn btn-num" data-action="3">3</button>
+        <button class="btn btn-op" data-action="+">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-num btn-zero" data-action="0">0</button>
+        <button class="btn btn-num" data-action=".">.</button>
+        <button class="btn btn-del" data-action="delete">⌫</button>
+        <button class="btn btn-eq" data-action="=">=</button>
+      </div>
+    </div>
+
+    <!-- History panel (side drawer) -->
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history" aria-hidden="true">
+      <div class="history-header">
+        <span>History</span>
+        <button class="icon-btn" id="clearHistory" aria-label="Clear history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="history-list" id="historyList" role="list">
+        <li class="history-empty">No calculations yet</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
